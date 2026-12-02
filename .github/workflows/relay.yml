@@ -1,0 +1,30 @@
+name: tg-relay
+on:
+  workflow_dispatch:
+    inputs:
+      bot_token:
+        required: true
+        type: string
+      gh_token:
+        required: true
+        type: string
+      gist_id:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: run relay
+        env:
+          BOT_TOKEN: ${{ inputs.bot_token }}
+          GH_TOKEN: ${{ inputs.gh_token }}
+          GIST_ID: ${{ inputs.gist_id }}
+          GH_OWNER: ${{ github.repository_owner }}
+          GH_REPO: ${{ github.event.repository.name }}
+        run: node relay.mjs
